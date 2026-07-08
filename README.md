@@ -57,12 +57,12 @@ helm install kubevirt-manager kubevirt-manager/kubevirt-manager --version 1.5.3
 ### Nightly Build (Development/Testing)
 
 ```bash
-# Add the nightly repository
+# Add the repository
 helm repo add kubevirt-manager-nightly oci://ghcr.io/kubevirt-manager/kubevirt-manager-charts/kubevirt-manager 
 helm repo update
 
 # Install latest nightly
-helm install kubevirt-manager kubevirt-manager-nightly/kubevirt-manager
+helm install kubevirt-manager kubevirt-manager-nightly/kubevirt-manager --version 0.0.0-nightly
 ```
 
 ### Direct Installation (No Repository)
@@ -72,7 +72,7 @@ helm install kubevirt-manager kubevirt-manager-nightly/kubevirt-manager
 helm install kubevirt-manager oci://ghcr.io/kubevirt-manager/kubevirt-manager-charts/kubevirt-manager --version 1.5.3
 
 # From nightly
-helm install kubevirt-manager oci://ghcr.io/kubevirt-manager/kubevirt-manager-charts/kubevirt-manager --version nightly 
+helm install kubevirt-manager oci://ghcr.io/kubevirt-manager/kubevirt-manager-charts/kubevirt-manager --version 0.0.0-nightly 
 ```
 
 
@@ -213,13 +213,13 @@ The following table lists the configurable parameters of the kubevirt-manager ch
 ### Basic Installation
 
 ```bash
-helm install kubevirt-manager kubevirt-manager/kubevirt-manager
+helm install kubevirt-manager kubevirt-manager/kubevirt-manager --version 0.0.0-nightly
 ```
 
 ### Installation with Ingress
 
 ```bash
-helm install kubevirt-manager kubevirt-manager/kubevirt-manager \
+helm install kubevirt-manager kubevirt-manager/kubevirt-manager --version 0.0.0-nightly \
   --set ingress.enabled=true \
   --set ingress.host=kubevirt-manager.example.com \
   --set ingress.tls.enabled=true \
@@ -232,7 +232,7 @@ helm install kubevirt-manager kubevirt-manager/kubevirt-manager \
 # Generate htpasswd
 htpasswd -nb admin password | base64 -w0
 
-helm install kubevirt-manager kubevirt-manager/kubevirt-manager \
+helm install kubevirt-manager kubevirt-manager/kubevirt-manager --version 0.0.0-nightly \
   --set authentication.basicAuth.enabled=true \
   --set authentication.basicAuth.htpasswd=<base64-encoded-htpasswd>
 ```
@@ -240,7 +240,7 @@ helm install kubevirt-manager kubevirt-manager/kubevirt-manager \
 ### Installation with OAuth2 (Keycloak)
 
 ```bash
-helm install kubevirt-manager kubevirt-manager/kubevirt-manager \
+helm install kubevirt-manager kubevirt-manager/kubevirt-manager --version 0.0.0-nightly \
   --set ingress.enabled=true \
   --set ingress.host=kubevirt-manager.example.com \
   --set authentication.oauth2.enabled=true \
@@ -257,14 +257,14 @@ helm install kubevirt-manager kubevirt-manager/kubevirt-manager \
 ### Installation with Prometheus Monitoring
 
 ```bash
-helm install kubevirt-manager kubevirt-manager/kubevirt-manager \
+helm install kubevirt-manager kubevirt-manager/kubevirt-manager --version 0.0.0-nightly \
   --set prometheus.enabled=true
 ```
 
 ### Installation with Custom Resource Limits
 
 ```bash
-helm install kubevirt-manager kubevirt-manager/kubevirt-manager \
+helm install kubevirt-manager kubevirt-manager/kubevirt-manager --version 0.0.0-nightly \
   --set resources.requests.cpu=200m \
   --set resources.requests.memory=256Mi \
   --set resources.limits.cpu=1000m \
