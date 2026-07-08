@@ -1,0 +1,28 @@
+{{- if .Values.authentication.oauth2.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "kubevirt-manager.fullname" . }}-oauth
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: kubevirt-manager
+    {{- include "kubevirt-manager.labels" . | nindent 4 }}
+data:
+  oauth2.conf: |
+    http_address="127.0.0.1:4180"
+    cookie_secret="{{ .Values.authentication.oauth2.cookieSecret }}"
+    email_domains="{{ .Values.authentication.oauth2.emailDomains }}"
+    cookie_secure="true"
+    cookie_domains={{- if .Values.authentication.oauth2.cookieDomains }} [{{- range $i, $domain := .Values.authentication.oauth2.cookieDomains }}{{ if $i }}, {{ end }}\"{{ $domain }}\"{{ end }}] {{- else }} []{{ end }}
+    whitelist_domains={{- if .Values.authentication.oauth2.whitelistDomains }} [{{- range $i, $domain := .Values.authentication.oauth2.whitelistDomains }}{{ if $i }}, {{ end }}\"{{ $domain }}\"{{ end }}] {{- else }} []{{ end }}
+    client_id="{{ .Values.authentication.oauth2.clientId }}"
+    client_secret="{{ .Values.authentication.oauth2.clientSecret }}"
+    redirect_url="{{ .Values.authentication.oauth2.redirectUrl }}"
+    {{- if .Values.authentication.oauth2.issuerUrl }}
+    oidc_issuer_url="{{ .Values.authentication.oauth2.issuerUrl }}"
+    {{- end }}
+    provider="oidc"
+    provider_display_name="OIDC"
+    ssl_insecure_skip_verify="true"
+    code_challenge_method="S256"
+{{- end }}

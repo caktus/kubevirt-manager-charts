@@ -1,0 +1,186 @@
+# Default values for kubevirt-manager
+# This is a YAML-formatted file.
+
+# -- Name of the deployment
+nameOverride: ""
+# -- Full name override
+fullnameOverride: ""
+
+# -- Namespace to deploy into
+namespace: kubevirt-manager
+
+image:
+  # -- Docker image repository
+  repository: kubevirtmanager/kubevirt-manager
+  # -- Docker image pull policy
+  pullPolicy: IfNotPresent
+  # -- Docker image tag (defaults to chart appVersion)
+  tag: ""
+
+# -- Number of replicas (recommended: 1 for stateful app)
+replicaCount: 1
+
+# -- Deployment update strategy
+strategy:
+  type: Recreate
+
+# -- Kubernetes service configuration
+service:
+  # -- Service type (ClusterIP, LoadBalancer, NodePort)
+  type: ClusterIP
+  # -- Service port
+  port: 8080
+  # -- Target port
+  targetPort: 8080
+
+# -- Ingress configuration
+ingress:
+  # -- Enable ingress
+  enabled: false
+  # -- Ingress class name
+  className: my-ingress-class
+  # -- Ingress host
+  host: my-host.com
+  # -- Ingress TLS configuration
+  tls:
+    enabled: false
+    # -- TLS secret name
+    secretName: ""
+  # -- Additional annotations for ingress
+  annotations: {}
+    # nginx.org/location-snippets: |
+    #   proxy_set_header Upgrade $http_upgrade;
+    #   proxy_set_header Connection $connection_upgrade;
+
+# -- Resource limits and requests
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+# -- Node selector for pod scheduling
+nodeSelector: {}
+
+# -- Tolerations for pod scheduling
+tolerations: []
+
+# -- Affinity rules for pod scheduling
+affinity: {}
+
+# -- Pod priority class name
+priorityClassName: ""
+
+# -- Security context for the container
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  runAsUser: 10000
+  runAsGroup: 30000
+
+# -- Pod security context
+podSecurityContext: {}
+
+# -- ServiceAccount configuration
+serviceAccount:
+  # -- Create ServiceAccount
+  create: true
+  # -- ServiceAccount name
+  name: ""
+  # -- Annotations for ServiceAccount
+  annotations: {}
+
+# -- Priority classes configuration
+priorityClasses:
+  # -- Create priority classes
+  create: true
+  # -- Standard priority class name
+  standardName: vm-standard
+  # -- Standard priority class value
+  standardValue: 999999999
+  # -- Preemptible priority class name
+  preemptibleName: vm-preemptible
+  # -- Preemptible priority class value
+  preemptibleValue: 1000000
+
+# -- Authentication configuration
+authentication:
+  # -- Enable basic authentication
+  basicAuth:
+    enabled: false
+    # -- htpasswd file content (base64 encoded)
+    htpasswd: ""
+  # -- Enable OAuth2 authentication
+  oauth2:
+    enabled: false
+    # -- OAuth2 client ID
+    clientId: ""
+    # -- OAuth2 client secret
+    clientSecret: ""
+    # -- OAuth2 redirect URL
+    redirectUrl: ""
+    # -- OAuth2 issuer URL
+    issuerUrl: ""
+    # -- Email domains
+    emailDomains: ""
+    # -- Cookie domains
+    cookieDomains: []
+    # -- Whitelist domains
+    whitelistDomains: []
+    # -- Cookie secret (generate with: openssl rand -base64 32)
+    cookieSecret: ""
+
+# -- Prometheus monitoring configuration
+prometheus:
+  # -- Enable Prometheus ServiceMonitor
+  enabled: false
+  # -- Prometheus namespace
+  namespace: monitoring
+  # -- ServiceMonitor labels
+  labels:
+    prometheus.kubevirt.io: "true"
+
+# -- Additional environment variables
+extraEnv: []
+  # - name: EXAMPLE_VAR
+  #   value: "example-value"
+
+# -- Additional volumes
+extraVolumes: []
+  # - name: custom-volume
+  #   emptyDir: {}
+
+# -- Additional volume mounts
+extraVolumeMounts: []
+  # - name: custom-volume
+  #   mountPath: /etc/custom
+
+# -- Pod annotations
+podAnnotations: {}
+
+# -- Pod labels
+podLabels: {}
+
+# -- Deployment annotations
+deploymentAnnotations: {}
+
+# -- Additional labels for all resources
+commonLabels: {}
+
+# -- Image pull secrets
+imagePullSecrets: []
+
+# -- Service annotations
+serviceAnnotations: {}
+
+# -- Enable CRD installation
+crd:
+  # -- Create CRD
+  create: true
+
+# -- RBAC configuration
+rbac:
+  # -- Create RBAC resources
+  create: true

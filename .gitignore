@@ -1,0 +1,11 @@
+# Build artifacts
+*.tgz
+index.yaml
+
+# Local work directory
+work/
+
+# Temporary files
+tmp/
+temp/
+*.tmp

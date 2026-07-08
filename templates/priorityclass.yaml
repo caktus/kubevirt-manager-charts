@@ -1,0 +1,26 @@
+{{- if .Values.priorityClasses.create }}
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: {{ .Values.priorityClasses.standardName }}
+  labels:
+    app: kubevirt-manager
+    {{- include "kubevirt-manager.labels" . | nindent 4 }}
+    kubevirt-manager.io/managed: "true"
+preemptionPolicy: Never
+value: {{ .Values.priorityClasses.standardValue }}
+description: Priority class for VMs which should not be preempted.
+
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: {{ .Values.priorityClasses.preemptibleName }}
+  labels:
+    app: kubevirt-manager
+    {{- include "kubevirt-manager.labels" . | nindent 4 }}
+    kubevirt-manager.io/managed: "true"
+preemptionPolicy: PreemptLowerPriority
+value: {{ .Values.priorityClasses.preemptibleValue }}
+description: Priority class for VMs which are allowed to be preempted.
+{{- end }}

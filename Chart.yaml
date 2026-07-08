@@ -1,0 +1,23 @@
+apiVersion: v2
+name: kubevirt-manager
+description: A Helm chart for kubevirt-manager - Lightweight web interface for managing KubeVirt environments
+type: application
+version: nightly
+appVersion: "nightly"
+keywords:
+  - kubevirt
+  - virtualization
+  - kubernetes
+  - vm
+  - web-ui
+home: https://kubevirt-manager.io/
+sources:
+  - https://github.com/kubevirt-manager/kubevirt-manager-charts
+  - https://github.com/kubevirt-manager/kubevirt-manager
+  - https://github.com/kubevirt-manager/kubevirt-manager-docs
+maintainers:
+  - name: Marcelo Parisi
+    email: marcelo@parisi.com
+    url: https://github.com/feitnomore
+icon: https://kubevirt-manager.io/images/logo.png
+dependencies: []
