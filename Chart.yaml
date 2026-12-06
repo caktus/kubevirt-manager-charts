@@ -2,7 +2,7 @@ apiVersion: v2
 name: kubevirt-manager
 description: A Helm chart for kubevirt-manager - Lightweight web interface for managing KubeVirt environments
 type: application
-version: 0.0.0-nightly
+version: 1.5.4-nightly.20261206
 appVersion: "nightly"
 keywords:
   - kubevirt
