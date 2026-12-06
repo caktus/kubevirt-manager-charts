@@ -1,4 +1,12 @@
 {{- if .Values.authentication.oauth2.enabled }}
+{{- $bulma := .Files.Get "files/static/css/bulma.min.css" | default (.Files.Get "static/css/bulma.min.css") }}
+{{- $all := .Files.Get "files/static/css/all.min.css" | default (.Files.Get "static/css/all.min.css") }}
+{{- if not $bulma -}}
+{{- fail "static CSS missing from the chart (bulma.min.css): .Files lookup returned empty — chart packaged without files?" -}}
+{{- end -}}
+{{- if not $all -}}
+{{- fail "static CSS missing from the chart (all.min.css): .Files lookup returned empty — chart packaged without files?" -}}
+{{- end -}}
 # The dashboard image's nginx serves /oauth2/static/* from
 # /usr/share/nginx/html/oauth2/static (its regex static location takes
 # precedence over the /oauth2/ proxy location), but no image tag ships
@@ -17,7 +25,7 @@ metadata:
     {{- include "kubevirt-manager.labels" . | nindent 4 }}
 data:
   bulma.min.css: |-
-{{ .Files.Get "files/static/css/bulma.min.css" | indent 4 }}
+{{ $bulma | indent 4 }}
   all.min.css: |-
-{{ .Files.Get "files/static/css/all.min.css" | indent 4 }}
+{{ $all | indent 4 }}
 {{- end }}
