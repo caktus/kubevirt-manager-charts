@@ -60,6 +60,8 @@ spec:
             {{- if .Values.authentication.oauth2.enabled }}
             - name: oauth-config
               mountPath: /etc/nginx/oauth.d/
+            - name: oauth-static
+              mountPath: /usr/share/nginx/html/oauth2/static/css
             {{- end }}
             {{- if or .Values.authentication.basicAuth.enabled .Values.authentication.oauth2.enabled }}
             - name: auth-config
@@ -89,6 +91,9 @@ spec:
         - name: oauth-config
           configMap:
             name: {{ include "kubevirt-manager.fullname" . }}-oauth
+        - name: oauth-static
+          configMap:
+            name: {{ include "kubevirt-manager.fullname" . }}-oauth-static
         {{- end }}
         {{- if or .Values.authentication.basicAuth.enabled .Values.authentication.oauth2.enabled }}
         - name: auth-config
