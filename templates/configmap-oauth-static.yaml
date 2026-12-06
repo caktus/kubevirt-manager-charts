@@ -17,7 +17,7 @@ metadata:
     {{- include "kubevirt-manager.labels" . | nindent 4 }}
 data:
   bulma.min.css: |-
-{{ .Files.Get "static/css/bulma.min.css" | indent 4 }}
+{{ .Files.Get "files/static/css/bulma.min.css" | indent 4 }}
   all.min.css: |-
-{{ .Files.Get "static/css/all.min.css" | indent 4 }}
+{{ .Files.Get "files/static/css/all.min.css" | indent 4 }}
 {{- end }}
